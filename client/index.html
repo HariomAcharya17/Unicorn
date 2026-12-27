@@ -15,15 +15,15 @@
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400..600&family=Instrument+Serif&display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400..700&family=Geist+Mono:wght@400..600&display=swap" rel="stylesheet" />
     <script>
       // Set the theme before first paint so the page never flashes the wrong one.
       (function () {
-        var saved = null, palette = null;
-        try { saved = localStorage.getItem("theme"); palette = localStorage.getItem("palette"); } catch (e) {}
+        var saved = null;
+        try { saved = localStorage.getItem("theme"); } catch (e) {}
         var night = saved ? saved === "night" : matchMedia("(prefers-color-scheme: dark)").matches;
         document.documentElement.dataset.time = night ? "night" : "day";
-        document.documentElement.dataset.palette = palette || "rose";
+        document.documentElement.dataset.page = location.pathname.split("/")[1] || "home";
       })();
     </script>
   </head>

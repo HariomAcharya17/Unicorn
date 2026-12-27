@@ -1,172 +1,64 @@
-import { useEffect, useState } from "react";
-import { RESUME } from "../data";
+import { useState } from "react";
+import { pages } from "../data";
+import { pageIdOf, usePath } from "../lib/router";
+import { toggleMotion, toggleNight, useMoving, useNight } from "../lib/settings";
+import Link from "./Link";
 
-const LINKS = ["Research", "Projects", "Experience", "Recognition", "About"];
+const icon = { viewBox: "0 0 24 24", className: "size-5", fill: "none", stroke: "currentColor", strokeWidth: 1.8, strokeLinecap: "round", strokeLinejoin: "round", "aria-hidden": true } as const;
 
-/** The section currently crossing the middle of the screen. */
-function useActiveSection() {
-  const [active, setActive] = useState("");
-  useEffect(() => {
-    const observer = new IntersectionObserver(
-      (entries) => entries.forEach((e) => e.isIntersecting && setActive(e.target.id)),
-      { root: document, rootMargin: "-45% 0px -50% 0px" },
-    );
-    ["top", "contact", ...LINKS.map((l) => l.toLowerCase())].forEach((id) => {
-      const el = document.getElementById(id);
-      if (el) observer.observe(el);
-    });
-    return () => observer.disconnect();
-  }, []);
-  return active;
-}
-
-/** Names match the `data-palette` rules in index.css. */
-const PALETTES = [
-  { id: "rose", name: "Rose", dots: ["#dd7898", "#eda06c"] },
-  { id: "ocean", name: "Ocean", dots: ["#4b96d6", "#45bdb2"] },
-  { id: "forest", name: "Forest", dots: ["#62a66d", "#d0b04c"] },
-  { id: "violet", name: "Violet", dots: ["#9279e3", "#e284bd"] },
-  { id: "mono", name: "Mono", dots: ["#5c5c5c", "#b9b9b9"] },
-];
-const TIMES = [
-  { id: "day", name: "Light" },
-  { id: "night", name: "Dark" },
-];
-
-function save(key: string, value: string) {
-  try {
-    localStorage.setItem(key, value);
-  } catch {
-    // Storage can be blocked; the choice still works for this visit.
-  }
-}
-
-function Dots({ colors }: { colors: string[] }) {
-  return (
-    <span aria-hidden="true" className="flex">
-      <span className="size-4 rounded-full" style={{ background: colors[0] }} />
-      <span className="-ml-1.5 size-4 rounded-full" style={{ background: colors[1] }} />
-    </span>
-  );
-}
-
-function ThemePicker() {
-  const root = document.documentElement;
-  const [palette, setPalette] = useState(root.dataset.palette ?? "rose");
-  const [time, setTime] = useState(root.dataset.time ?? "day");
-
-  function pickPalette(id: string) {
-    root.dataset.palette = id;
-    save("palette", id);
-    setPalette(id);
-  }
-  function pickTime(id: string) {
-    root.dataset.time = id;
-    save("theme", id);
-    setTime(id);
-  }
-
-  return (
-    <>
-      <button type="button" popoverTarget="themes" className="ml-2 flex min-h-11 cursor-pointer items-center gap-2">
-        <Dots colors={["var(--tone-1)", "var(--tone-2)"]} />
-        Theme
-      </button>
-      <div
-        id="themes"
-        popover="auto"
-        className="fixed top-16 right-5 left-auto m-0 w-56 rounded-xl border border-line bg-paper p-4 text-ink shadow-xl md:right-10"
-      >
-        <fieldset>
-          <legend className="mb-1 text-sm text-muted">Colour</legend>
-          {PALETTES.map((p) => (
-            <label key={p.id} className="flex min-h-10 cursor-pointer items-center gap-3 rounded-md px-2 has-checked:bg-line has-focus-visible:outline-2 has-focus-visible:outline-accent">
-              <input type="radio" name="palette" value={p.id} checked={palette === p.id} onChange={() => pickPalette(p.id)} className="sr-only" />
-              <Dots colors={p.dots} />
-              {p.name}
-            </label>
-          ))}
-        </fieldset>
-        <fieldset className="mt-3 border-t border-line pt-3">
-          <legend className="sr-only">Brightness</legend>
-          <div className="grid grid-cols-2 gap-1">
-            {TIMES.map((t) => (
-              <label key={t.id} className="flex min-h-10 cursor-pointer items-center justify-center rounded-md has-checked:bg-line has-focus-visible:outline-2 has-focus-visible:outline-accent">
-                <input type="radio" name="time" value={t.id} checked={time === t.id} onChange={() => pickTime(t.id)} className="sr-only" />
-                {t.name}
-              </label>
-            ))}
-          </div>
-        </fieldset>
-      </div>
-    </>
-  );
-}
-
-export default function Nav({ moving, onToggleMotion }: { moving: boolean; onToggleMotion: () => void }) {
+export default function Nav({ onSearch }: { onSearch: () => void }) {
   const [open, setOpen] = useState(false);
-  const active = useActiveSection();
-  const links = LINKS.map((l) => {
-    const id = l.toLowerCase();
-    return (
-      <a
-        key={l}
-        href={`#${id}`}
-        onClick={() => setOpen(false)}
-        aria-current={active === id ? "location" : undefined}
-        className="border-b border-transparent hover:border-ink aria-[current]:border-ink"
-      >
-        {l}
-      </a>
-    );
-  });
+  const current = pageIdOf(usePath());
+  const moving = useMoving();
+  const night = useNight();
 
-  const resume = (
-    <a href={RESUME} target="_blank" rel="noopener noreferrer" className="border-b border-transparent hover:border-ink">
-      Resume
-    </a>
-  );
+  const links = pages.map((p) => (
+    <Link key={p.id} href={p.path} onClick={() => setOpen(false)} aria-current={current === p.id ? "page" : undefined} className="nav-link">
+      {p.label}
+    </Link>
+  ));
 
   return (
-    <header className="sticky top-0 z-30">
-      <div className="bg-paper/85 px-5 backdrop-blur-sm md:px-10">
-        <nav aria-label="Main" className="flex h-14 items-center gap-1 text-[0.9375rem]">
-          <a href="#top" className="mr-auto text-base font-semibold">
-            Charmi Padh
-          </a>
-          <div className="mr-4 hidden gap-6 lg:flex">
-            {links}
-            {resume}
-          </div>
-          <button
-            type="button"
-            onClick={onToggleMotion}
-            aria-label={moving ? "Pause movement" : "Play movement"}
-            title={moving ? "Pause movement" : "Play movement"}
-            className="icon-btn"
-          >
-            <svg viewBox="0 0 24 24" className="size-5" fill="none" stroke="currentColor" strokeWidth="1.800" strokeLinejoin="round" strokeLinecap="round" aria-hidden="true">
-              <path d={moving ? "M9 6v12M15 6v12" : "M8 5.500v13l10-6.500z"} />
-            </svg>
-          </button>
-          <ThemePicker />
-          <button
-            type="button"
-            aria-expanded={open}
-            aria-controls="menu"
-            onClick={() => setOpen(!open)}
-            className="ml-2 min-h-11 cursor-pointer lg:hidden"
-          >
-            {open ? "Close" : "Menu"}
-          </button>
-        </nav>
-        {open && (
-          <div id="menu" className="flex flex-col items-start gap-2 border-y border-line py-4 text-lg lg:hidden">
-            {links}
-            {resume}
-          </div>
-        )}
-      </div>
+    <header className="sticky top-0 z-40 bg-paper/85 backdrop-blur-md">
+      <nav aria-label="Main" className="flex h-16 items-center gap-1 px-5 md:px-10">
+        <Link href="/" onClick={() => setOpen(false)} className="mr-auto py-2.5 text-[1.0625rem] font-semibold tracking-tight whitespace-nowrap">
+          Charmi Padh
+        </Link>
+        <div className="mr-3 hidden items-center gap-6 xl:flex">
+          {links}
+        </div>
+        <button type="button" onClick={onSearch} aria-label="Search the site" title="Search (Ctrl or ⌘ K)" className="icon-btn">
+          <svg {...icon}>
+            <circle cx="11" cy="11" r="6.500" />
+            <path d="M16 16l4.500 4.500" />
+          </svg>
+        </button>
+        <button type="button" onClick={toggleMotion} aria-label={moving ? "Pause movement" : "Play movement"} title={moving ? "Pause movement" : "Play movement"} className="icon-btn">
+          <svg {...icon}>
+            <path d={moving ? "M9 6v12M15 6v12" : "M8 5.500v13l10-6.500z"} />
+          </svg>
+        </button>
+        <button type="button" onClick={toggleNight} aria-label={night ? "Switch to light mode" : "Switch to dark mode"} title={night ? "Light mode" : "Dark mode"} className="icon-btn">
+          <svg {...icon}>
+            {night ? (
+              <>
+                <circle cx="12" cy="12" r="4" />
+                <path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.600 5.600 7 7M17 17l1.400 1.400M18.400 5.600 17 7M7 17l-1.400 1.400" />
+              </>
+            ) : (
+              <path d="M20 14.500A8.500 8.500 0 1 1 9.500 4a7 7 0 0 0 10.500 10.500z" />
+            )}
+          </svg>
+        </button>
+        <button type="button" aria-expanded={open} aria-controls="menu" onClick={() => setOpen(!open)} className="ml-2 min-h-11 cursor-pointer font-semibold xl:hidden">
+          {open ? "Close" : "Menu"}
+        </button>
+      </nav>
+      {open && (
+        <div id="menu" className="grid grid-cols-2 gap-x-6 gap-y-1 border-t border-line px-5 py-5 text-lg md:px-10 xl:hidden">
+          {links}
+        </div>
+      )}
     </header>
   );
 }
