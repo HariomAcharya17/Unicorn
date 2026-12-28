@@ -1,19 +1,19 @@
 import * as THREE from "three";
 
 /*
- * One hologram per project, drawn with light: glassy surfaces, bright edges and points. Each is
+ * One hologram per project: tinted glassy surfaces, clear edges and points, readable in a bright room. Each is
  * about a metre high, stands on y = 0, and builds itself from the ground up when it is switched on.
  */
 export interface Hologram {
   group: THREE.Group;
   /** `grow` runs from 0 (off) to 1 (complete). */
-  update: (time: number, grow: number) => void;
+  update: (time: number, grow: number, dark: number) => void;
 }
 
-const LILAC = "#b99cff";
-const PALE = "#ecdfff";
-const AMBER = "#ffb14a";
-const RED = "#ff4a4a";
+const LILAC = "#7443ff";
+const PALE = "#4a1fd0";
+const AMBER = "#e07a00";
+const RED = "#e8173c";
 const TALL = 1.35;
 
 const vertex = /* glsl */ `
@@ -43,7 +43,7 @@ const vertex = /* glsl */ `
   }`;
 const fragment = /* glsl */ `
   uniform vec3 uColor;
-  uniform float uTime, uTop, uGrow, uKind, uAlpha;
+  uniform float uTime, uTop, uGrow, uKind, uAlpha, uDark;
   varying vec3 vNormal2;
   varying vec3 vEye;
   varying float vHigh;
@@ -54,7 +54,7 @@ const fragment = /* glsl */ `
     float a = uAlpha;
     if (uKind < 0.5) {
       float rim = 1.0 - abs(dot(normalize(vNormal2), normalize(vEye)));
-      a *= 0.1 + 0.75 * pow(rim, 2.2);
+      a *= 0.24 + 0.7 * pow(rim, 1.8);
       a *= 0.86 + 0.14 * sin(vHigh * 520.0 - uTime * 3.0);
     } else if (uKind > 1.5) {
       a *= smoothstep(0.5, 0.1, length(gl_PointCoord - 0.5));
@@ -62,7 +62,9 @@ const fragment = /* glsl */ `
     // A bright line where it is being drawn, and a slow scan once it is complete.
     float edge = exp(above * 40.0) * (1.0 - smoothstep(0.96, 1.0, uGrow));
     float scan = exp(-abs(fract(vHigh * 0.45 - uTime * 0.09) - 0.5) * 60.0);
-    gl_FragColor = vec4(uColor * vTint * (1.0 + 2.5 * edge + 0.6 * scan), min(1.0, a * (1.0 + 2.0 * edge)));
+    // Light on dark at night, tinted glass by day.
+    vec3 tint = mix(uColor * vTint, uColor * vTint * 1.7 + 0.1, uDark);
+    gl_FragColor = vec4(tint * (1.0 + 2.5 * edge + 0.6 * scan), min(1.0, a * (1.0 + 2.0 * edge)));
   }`;
 
 type Bench = ReturnType<typeof bench>;
@@ -70,16 +72,15 @@ type Bench = ReturnType<typeof bench>;
 /** Tools for one hologram; everything made here shares its growth and clock. */
 function bench(keep: <T extends { dispose: () => void }>(x: T) => T, floor: number) {
   const group = new THREE.Group();
-  const shared = { uTime: { value: 0 }, uTop: { value: floor }, uGrow: { value: 0 } };
+  const shared = { uTime: { value: 0 }, uTop: { value: floor }, uGrow: { value: 0 }, uDark: { value: 0 } };
   const paint = (color: string, kind: number, alpha: number, size = 0) =>
     keep(
       new THREE.ShaderMaterial({
-        uniforms: { ...shared, uColor: { value: new THREE.Color(color).multiplyScalar(kind ? 1.5 : 1.25) }, uKind: { value: kind }, uAlpha: { value: alpha }, uSize: { value: size } },
+        uniforms: { ...shared, uColor: { value: new THREE.Color(color).multiplyScalar(kind ? 1.1 : 1.15) }, uKind: { value: kind }, uAlpha: { value: alpha }, uSize: { value: size } },
         vertexShader: vertex,
         fragmentShader: fragment,
         transparent: true,
         depthWrite: false,
-        blending: THREE.AdditiveBlending,
         side: THREE.DoubleSide,
       }),
     );
@@ -313,7 +314,8 @@ export function createHologram(name: string, floor: number, keep: <T extends { d
   const move = (BUILDS[name] ?? BUILDS.windows)(b);
   return {
     group: b.group,
-    update: (time, grow) => {
+    update: (time, grow, dark) => {
+      b.shared.uDark.value = dark;
       b.shared.uTime.value = time;
       b.shared.uGrow.value = grow;
       b.shared.uTop.value = floor - 0.02 + grow * (TALL + 0.05);

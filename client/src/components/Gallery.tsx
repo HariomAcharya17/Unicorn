@@ -1,14 +1,24 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { rooms, stops, workCount } from "../gallery/works";
+import type { CSSProperties } from "react";
 import type { Work } from "../gallery/works";
 import type { GalleryRoom } from "../gallery/room";
 import { useMoving, useNight } from "../lib/settings";
+import { plasmaCss } from "../lib/plasma";
 import Link from "./Link";
 
 /** Scroll distance per stop, as a share of the window height. */
 const PACE = 0.8;
 const LAST = stops.length - 1;
 const FIRST = rooms.map((_, r) => stops.findIndex((s) => s.room === r));
+
+/** A small network shown while loading: x of each layer, and its nodes. */
+const LOADER: [number, number[]][] = [
+  [12, [24, 40, 56]],
+  [44, [12, 31, 50, 69]],
+  [76, [12, 31, 50, 69]],
+  [108, [31, 50]],
+];
 
 function WorkLink({ work, className }: { work: Work; className: string }) {
   const { label, href } = work.link;
@@ -79,7 +89,7 @@ function List() {
 export default function Gallery() {
   const section = useRef<HTMLElement>(null);
   const canvas = useRef<HTMLCanvasElement>(null);
-  const ring = useRef<SVGCircleElement>(null);
+  const steps = useRef<HTMLElement>(null);
   const shut = useRef<HTMLButtonElement>(null);
   const room = useRef<GalleryRoom | null>(null);
   const night = useNight();
@@ -143,7 +153,11 @@ export default function Gallery() {
         const { top, height } = box.getBoundingClientRect();
         const along = Math.max(0, Math.min(1, -top / (height - innerHeight)));
         hall.walk(along * LAST);
-        ring.current?.style.setProperty("stroke-dashoffset", String(1 - along));
+        FIRST.forEach((from, r) => {
+          const to = FIRST[r + 1] ?? LAST;
+          const fill = Math.max(0, Math.min(1, (along * LAST - from) / (to - from)));
+          (steps.current?.children[r] as HTMLElement | undefined)?.style.setProperty("--fill", fill.toFixed(3));
+        });
         const now = Math.round(along * LAST);
         setStop(now);
         setLamps(hall.lampsOn(stops[now].room));
@@ -258,13 +272,12 @@ export default function Gallery() {
       <div className="hall-view" data-page={rooms[(shown ?? here).room].id}>
         <canvas key={life} ref={canvas} role="img" aria-label={`A 3D walk through six rooms with ${workCount} works. In the first room Charmi sits on a bench with her laptop. Scroll to walk down the stairs and through the doors.`} className="block h-full w-full" />
         <div className="hall-cover" data-open={state === "open"} aria-hidden={state === "open"}>
-          <svg viewBox="0 0 100 100" className="size-28" fill="none" stroke="currentColor" aria-hidden="true">
-            <circle cx="50" cy="50" r="46" strokeWidth="0.8" opacity="0.4" />
-            <circle className="hall-spin" cx="50" cy="50" r="34" strokeWidth="2" strokeDasharray="0.5 6.1" strokeLinecap="round" />
-            <circle cx="50" cy="50" r="4" strokeWidth="1" />
+          <svg viewBox="0 0 120 80" className="w-36" aria-hidden="true">
+            {LOADER.flatMap(([x, ys], l) => ys.flatMap((y) => (LOADER[l + 1]?.[1] ?? []).map((to) => <line key={`${l}${y}${to}`} x1={x} y1={y} x2={LOADER[l + 1][0]} y2={to} stroke="currentColor" strokeWidth="0.5" opacity="0.22" />)))}
+            {LOADER.flatMap(([x, ys], l) => ys.map((y) => <circle key={`${l}${y}`} cx={x} cy={y} r="3.4" className="hall-node" style={{ animationDelay: `${l * 0.22}s`, fill: plasmaCss(0.2 + l * 0.18) }} />))}
           </svg>
           <p className="mt-6 text-lg font-semibold">Charmi Padh</p>
-          <p className="small-caps mt-1">Opening the gallery</p>
+          <p className="small-caps mt-1">Loading</p>
         </div>
 
         <aside className="hall-note" data-open={shown !== null} inert={shown === null} aria-live="polite">
@@ -288,16 +301,19 @@ export default function Gallery() {
         </aside>
 
         <div className="hall-bar" data-hidden={shown !== null} inert={shown !== null}>
-          <svg viewBox="0 0 40 40" className="size-9 -rotate-90" fill="none" stroke="currentColor" aria-hidden="true">
-            <circle cx="20" cy="20" r="16" strokeWidth="2" opacity="0.3" />
-            <circle ref={ring} cx="20" cy="20" r="16" strokeWidth="3" pathLength="1" strokeDasharray="1 1" strokeDashoffset="1" />
-          </svg>
           <p className="hall-now">
             <span className="small-caps">{here.work ? `${String(here.number).padStart(2, "0")} / ${workCount}` : here.room ? "Room" : "Entrance"}</span>
             <strong>{here.work?.title ?? here.passage ?? current.heading}</strong>
           </p>
+          <nav ref={steps} aria-label="Rooms" className="hall-steps">
+            {rooms.map((r, i) => (
+              <button key={r.id} type="button" aria-label={r.id === "about" ? "Entrance" : r.heading} aria-current={i === here.room ? "step" : undefined} onClick={() => go(FIRST[i])} className="hall-step" style={{ "--dot": plasmaCss(0.35 + i * 0.1) } as CSSProperties}>
+                {r.id === "about" ? "Entrance" : r.heading}
+              </button>
+            ))}
+          </nav>
           <p className="hall-hint" data-hidden={stop > 1}>
-            Scroll to walk. Click works and lamps.
+            Scroll to walk. Click works and lights.
           </p>
           <button
             type="button"
@@ -306,12 +322,12 @@ export default function Gallery() {
               room.current?.setLamps(here.room, !lamps);
               setLamps(!lamps);
             }}
-            className="hall-key hall-lamps ml-auto"
+            className="hall-key hall-lamps"
           >
-            <i aria-hidden="true" /> Lamps {lamps ? "on" : "off"}
+            <i aria-hidden="true" /> Lights {lamps ? "on" : "off"}
           </button>
           <button type="button" onClick={() => go(next < rooms.length ? FIRST[next] : LAST + 1)} className="hall-key">
-            {next < rooms.length ? "Next room" : "Leave gallery"} <span aria-hidden="true">→</span>
+            {next < rooms.length ? "Next room" : "Continue"} <span aria-hidden="true">→</span>
           </button>
         </div>
       </div>

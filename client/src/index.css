@@ -1,107 +1,97 @@
 @import "tailwindcss";
 
-/* The paper takes a little of the page's colour, so no page is plain white. */
+/* Neutral ground, one colour scale. White, graphite and ink carry the pages; colour is a signal. */
 :root {
-  --ink: #2a1a22;
-  --mark: #d9a273;
-  --on-accent: #fff6f2;
+  --ink: #1d1d1f;
+  --mark: #cc4778;
+  --on-accent: #ffffff;
+  --field: #101114;
+  --scale: linear-gradient(90deg, #41049d, #7e03a8, #b12a90, #cc4778, #ed7953, #fdb42f);
   color-scheme: light;
 }
 [data-time="night"] {
-  --ink: #ecebe8;
-  --on-accent: #141517;
+  --ink: #f5f5f7;
+  --on-accent: #111114;
+  --field: #17181c;
   color-scheme: dark;
 }
 
-/* Each page has its own paint. `--accent` is for text and buttons, `--field` for solid blocks. */
+/*
+ * Each page is a point on "plasma", the colour scale of many plots in machine learning.
+ * `--accent` is for figures, links and light; `--field` is for solid blocks.
+ */
 :root,
 [data-page="home"] {
-  --accent: #a03a5e;
-  --field: #a03a5e;
-  --tone-1: #d38ea4;
-  --tone-2: #dcb08e;
+  --accent: #7a22b8;
+  --tone-1: #9712a3;
+  --tone-2: #e36664;
 }
 [data-page="about"] {
-  --accent: #a8485a;
-  --field: #a8485a;
-  --tone-1: #dc9da2;
-  --tone-2: #e0b795;
+  --accent: #5b2bd0;
+  --tone-1: #6b00ab;
+  --tone-2: #c84181;
 }
 [data-page="projects"] {
-  --accent: #7e3f78;
-  --field: #7e3f78;
-  --tone-1: #bf8fc0;
-  --tone-2: #dfa6b4;
+  --accent: #8f0da4;
+  --tone-1: #b12893;
+  --tone-2: #f17e52;
 }
 [data-page="research"] {
-  --accent: #5f4c94;
-  --field: #5f4c94;
-  --tone-1: #a99bd2;
-  --tone-2: #d3a5c6;
+  --accent: #5a14c4;
+  --tone-1: #7b04ab;
+  --tone-2: #d24d77;
 }
 [data-page="experience"] {
-  --accent: #9c4f46;
-  --field: #9c4f46;
-  --tone-1: #d5a094;
-  --tone-2: #dcb98f;
+  --accent: #b02a73;
+  --tone-1: #d65372;
+  --tone-2: #feae34;
 }
 [data-page="certificates"] {
-  --accent: #7a4590;
-  --field: #7a4590;
-  --tone-1: #b892ca;
-  --tone-2: #dca2b2;
+  --accent: #b9385f;
+  --tone-1: #e76c60;
+  --tone-2: #fed026;
 }
 [data-page="resume"] {
-  --accent: #8a4766;
-  --field: #8a4766;
-  --tone-1: #c598ad;
-  --tone-2: #cdb096;
+  --accent: #7a22b8;
+  --tone-1: #9e179f;
+  --tone-2: #e76c60;
 }
 [data-page="contact"] {
-  --accent: #4c6b4c;
-  --field: #4c6b4c;
-  --tone-1: #9dba94;
-  --tone-2: #e2a6b4;
+  --accent: #a8327d;
+  --tone-1: #cd477c;
+  --tone-2: #fc9f3c;
 }
 [data-time="night"],
 [data-time="night"] [data-page="home"] {
-  --accent: #efb3c4;
-  --field: #33242b;
+  --accent: #cf9cff;
 }
 [data-time="night"][data-page="about"],
 [data-time="night"] [data-page="about"] {
-  --accent: #efb8b6;
-  --field: #342627;
+  --accent: #b3a4ff;
 }
 [data-time="night"][data-page="projects"],
 [data-time="night"] [data-page="projects"] {
-  --accent: #dcb4dc;
-  --field: #2f2432;
+  --accent: #e79bf2;
 }
 [data-time="night"][data-page="research"],
 [data-time="night"] [data-page="research"] {
-  --accent: #c8bbea;
-  --field: #282536;
+  --accent: #bda2ff;
 }
 [data-time="night"][data-page="experience"],
 [data-time="night"] [data-page="experience"] {
-  --accent: #ecbcae;
-  --field: #332726;
+  --accent: #ff9cc0;
 }
 [data-time="night"][data-page="certificates"],
 [data-time="night"] [data-page="certificates"] {
-  --accent: #d6b6e6;
-  --field: #2e2536;
+  --accent: #ffab97;
 }
 [data-time="night"][data-page="resume"],
 [data-time="night"] [data-page="resume"] {
-  --accent: #e4b8c9;
-  --field: #30262c;
+  --accent: #cf9cff;
 }
 [data-time="night"][data-page="contact"],
 [data-time="night"] [data-page="contact"] {
-  --accent: #bcd3b2;
-  --field: #252d25;
+  --accent: #fba0cf;
 }
 
 /* When she turns off the lamp, the footer goes dark with her. */
@@ -123,12 +113,12 @@ footer[data-lights="off"] {
 }
 
 :root {
-  --paper: color-mix(in oklab, var(--field) 6%, #f8efec);
-  --card: color-mix(in oklab, var(--field) 2%, #fffaf8);
+  --paper: #f5f5f7;
+  --card: #ffffff;
 }
 [data-time="night"] {
-  --paper: color-mix(in oklab, var(--field) 14%, #151114);
-  --card: color-mix(in oklab, var(--field) 22%, #1f191d);
+  --paper: #0a0a0c;
+  --card: #151619;
 }
 
 :root,
@@ -187,7 +177,7 @@ body {
     width: 2.75rem;
     height: 2.75rem;
     place-items: center;
-    border-radius: 0.5rem;
+    border-radius: 999px;
     cursor: pointer;
     transition: background-color 0.2s, color 0.2s;
   }
@@ -195,22 +185,147 @@ body {
     background: var(--line);
     color: var(--accent);
   }
-.nav-link {
+/* The bar at the top: a clear pane with a hairline. */
+  .site-nav {
+    background: color-mix(in oklab, var(--paper) 90%, transparent);
+    backdrop-filter: blur(24px) saturate(1.8);
+  }
+  .site-nav::after {
+    content: "";
+    position: absolute;
+    inset: auto 0 0;
+    height: 1px;
+    background: color-mix(in oklab, var(--ink) 10%, transparent);
+  }
+  .brand {
     display: flex;
     min-height: 2.75rem;
     align-items: center;
+    gap: 0.65rem;
+    font-size: 1.0625rem;
+    font-weight: 600;
+    letter-spacing: -0.025em;
+    white-space: nowrap;
+  }
+  .brand-mark {
+    display: grid;
+    width: 2.125rem;
+    height: 2.125rem;
+    place-items: center;
+    border-radius: 0.65rem;
+    background: var(--ink);
+    color: var(--paper);
+    font-size: 0.8125rem;
+    letter-spacing: 0;
+    transition: border-radius 0.4s cubic-bezier(0.2, 0.7, 0.2, 1), background-color 0.5s;
+  }
+  .brand:hover .brand-mark {
+    border-radius: 50%;
+  }
+  .nav-track {
+    position: relative;
+    isolation: isolate;
+    padding: 0.1875rem;
+    border-radius: 999px;
+  }
+  .nav-track::before {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    top: 0.1875rem;
+    bottom: 0.1875rem;
+    left: 0;
+    width: var(--w, 0);
+    border-radius: 999px;
+    background: var(--ink);
+    opacity: 0;
+    transform: translateX(var(--x, 0));
+    transition: transform 0.45s cubic-bezier(0.2, 0.8, 0.2, 1), width 0.45s cubic-bezier(0.2, 0.8, 0.2, 1), background-color 0.5s, opacity 0.3s;
+  }
+  .nav-track[data-on="true"]::before {
+    opacity: 1;
+  }
+  .nav-link {
+    display: flex;
+    min-height: 2.75rem;
+    align-items: center;
+    padding: 0 0.85rem;
+    border-radius: 999px;
     color: var(--muted);
-    font-size: 0.9375rem;
+    font-size: 0.875rem;
     font-weight: 500;
     letter-spacing: -0.005em;
-    background: linear-gradient(var(--accent), var(--accent)) no-repeat 100% 80% / 0 1.5px;
-    transition: background-size 0.35s cubic-bezier(0.2, 0.7, 0.2, 1), color 0.2s;
+    transition: color 0.25s, background-color 0.25s;
   }
-.nav-link:hover,
-  .nav-link[aria-current] {
-    background-position: 0 80%;
-    background-size: 100% 1.5px;
+  .nav-track .nav-link {
+    min-height: 2.25rem;
+  }
+  .nav-track .nav-link[data-lit] {
+    color: var(--paper);
+  }
+  .nav-track .nav-link[aria-current]:not([data-lit]) {
     color: var(--ink);
+  }
+  [data-motion="off"] .nav-track::before {
+    transition: none;
+  }
+  .menu-btn {
+    display: flex;
+    min-height: 2.75rem;
+    align-items: center;
+    gap: 0.6rem;
+    margin-left: 0.25rem;
+    padding: 0 1rem;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    background: color-mix(in oklab, var(--card) 75%, transparent);
+    font-size: 0.9375rem;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .menu-btn span {
+    position: relative;
+    width: 1rem;
+    height: 0.5rem;
+  }
+  .menu-btn span::before,
+  .menu-btn span::after {
+    content: "";
+    position: absolute;
+    inset: 0 0 auto;
+    height: 1.5px;
+    border-radius: 2px;
+    background: currentColor;
+    transition: transform 0.3s;
+  }
+  .menu-btn span::after {
+    transform: translateY(0.4rem);
+  }
+  .menu-btn[aria-expanded="true"] span::before {
+    transform: translateY(0.2rem) rotate(45deg);
+  }
+  .menu-btn[aria-expanded="true"] span::after {
+    transform: translateY(0.2rem) rotate(-45deg);
+  }
+  .nav-sheet {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.5rem;
+    padding: 0.75rem 1.25rem 1.25rem;
+  }
+  .nav-sheet .nav-link {
+    min-height: 3rem;
+    padding: 0 1.1rem;
+    border: 1px solid var(--line);
+    border-radius: 1.25rem;
+    background: var(--card);
+    color: var(--ink);
+    font-size: 1.0625rem;
+  }
+  .nav-sheet .nav-link[aria-current] {
+    border-color: var(--ink);
+    background: var(--ink);
+    color: var(--paper);
   }
 /* Buttons: ink rises from below, arrows of links move on, and a press sinks in. */
   .btn {
@@ -223,11 +338,11 @@ body {
     justify-content: center;
     gap: 0.6rem;
     padding: 0 1.25rem;
-    border: 1px solid var(--accent);
-    border-radius: 0.5rem;
-    background: var(--accent);
-    color: var(--on-accent);
-    font-size: 0.9688rem;
+    border: 1px solid var(--ink);
+    border-radius: 999px;
+    background: var(--ink);
+    color: var(--paper);
+    font-size: 0.9375rem;
     font-weight: 500;
     letter-spacing: -0.005em;
     cursor: pointer;
@@ -238,7 +353,7 @@ body {
     position: absolute;
     z-index: -1;
     inset: -1px;
-    background: var(--ink);
+    background: var(--accent);
     transform: translateY(102%);
     transition: transform 0.38s cubic-bezier(0.2, 0.7, 0.2, 1);
   }
@@ -266,8 +381,8 @@ body {
   }
   @media (hover: hover) {
     .btn:hover {
-      border-color: var(--ink);
-      color: var(--paper);
+      border-color: var(--accent);
+      color: var(--on-accent);
     }
     .btn:hover::before {
       transform: none;
@@ -299,7 +414,7 @@ body {
     gap: 0.5rem;
     padding: 0.3rem 0.95rem;
     border: 1px solid color-mix(in oklab, var(--ink) 20%, var(--paper));
-    border-radius: 0.5rem;
+    border-radius: 999px;
     font-size: 0.9375rem;
     font-weight: 500;
     cursor: pointer;
@@ -351,36 +466,45 @@ body {
   }
   /* Blocks that hold content: `panel` is quiet, `band` is solid colour. */
   .panel {
-    border-radius: 0.75rem;
-    background: color-mix(in oklab, var(--card) 88%, transparent);
-    box-shadow: 0 1.4rem 2.6rem -2rem color-mix(in oklab, var(--field) 60%, transparent);
+    border-radius: 1.25rem;
+    background: var(--card);
+    box-shadow: 0 1px 2px rgb(0 0 0 / 0.03), 0 1.2rem 2.8rem -2.2rem rgb(0 0 0 / 0.28);
     transition: box-shadow 0.4s;
   }
   .panel.group:hover {
-    box-shadow: 0 1.8rem 3.2rem -1.6rem color-mix(in oklab, var(--field) 80%, transparent);
+    box-shadow: 0 1px 2px rgb(0 0 0 / 0.04), 0 2.2rem 4rem -2rem rgb(0 0 0 / 0.38);
   }
   .band {
+    position: relative;
+    overflow: hidden;
     padding: clamp(1.5rem, 3.4vw, 2.6rem);
-    border-radius: 0.75rem;
-    background: radial-gradient(36rem 20rem at 92% 0%, color-mix(in oklab, var(--tone-1) 38%, transparent), transparent 75%), var(--field);
-    color: #fbf3ef;
+    border-radius: 1.25rem;
+    background: radial-gradient(38rem 20rem at 96% -10%, color-mix(in oklab, var(--tone-1) 42%, transparent), transparent 72%), var(--field);
+    color: #f5f5f7;
+  }
+  .band::before {
+    content: "";
+    position: absolute;
+    inset: 0 0 auto;
+    height: 2px;
+    background: var(--scale);
   }
   .tag {
     padding: 0.3rem 0.95rem;
-    border-radius: 0.75rem;
-    background: color-mix(in oklab, var(--accent) 13%, transparent);
+    border-radius: 999px;
+    background: color-mix(in oklab, var(--ink) 6%, transparent);
   }
 .btn-light {
-    border-color: #fbf3ef;
-    background: #fbf3ef;
-    color: #22262c;
+    border-color: #f5f5f7;
+    background: #f5f5f7;
+    color: #1d1d1f;
   }
   .btn-light::before {
-    background: #22262c;
+    background: #cf9cff;
   }
   .btn-light:hover {
-    border-color: #fbf3ef;
-    color: #fbf3ef;
+    border-color: #cf9cff;
+    color: #111114;
   }
   .caption {
     animation: head-in 0.8s ease-out;
@@ -474,10 +598,20 @@ body {
     margin: -4rem 0 clamp(1.6rem, 3vw, 2.6rem);
     padding-top: 6rem;
     background:
-      radial-gradient(60rem 34rem at 78% 30%, color-mix(in oklab, var(--tone-1) 34%, transparent), transparent 70%),
-      radial-gradient(40rem 26rem at 0% 110%, color-mix(in oklab, var(--tone-2) 30%, transparent), transparent 70%),
-      color-mix(in oklab, var(--field) 82%, #0c0b10);
-    color: #fff8f3;
+      radial-gradient(52rem 34rem at 76% 46%, color-mix(in oklab, var(--tone-1) 34%, transparent), transparent 70%),
+      radial-gradient(30rem 20rem at 92% 96%, color-mix(in oklab, var(--tone-2) 16%, transparent), transparent 70%),
+      #08080a;
+    color: #f5f5f7;
+  }
+  /* A fine measuring grid, brightest around the figure. */
+  .page-head::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background:
+      linear-gradient(rgb(255 255 255 / 0.05) 1px, transparent 1px) 0 0 / 100% 4.5rem,
+      linear-gradient(90deg, rgb(255 255 255 / 0.05) 1px, transparent 1px) 0 0 / 4.5rem 100%;
+    mask: radial-gradient(50rem 32rem at 74% 46%, #000, transparent 75%);
   }
   .page-field {
     position: absolute;
@@ -556,9 +690,9 @@ body {
     flex-direction: column;
     gap: 1.2rem;
     padding: clamp(1.6rem, 4vw, 3.4rem);
-    border-radius: 0.75rem;
+    border-radius: 1.25rem;
     background: var(--field);
-    color: #fff8f3;
+    color: #f5f5f7;
   }
   .next-page::before {
     content: "";
@@ -627,18 +761,18 @@ body {
     flex-direction: column;
     justify-content: flex-end;
     padding: 1.5rem;
-    border-radius: 0.75rem;
+    border-radius: 1.25rem;
     background: var(--field);
-    color: #fff4ee;
+    color: #f5f5f7;
     transition: border-radius 0.45s, box-shadow 0.45s;
   }
   .tube:hover {
-    border-radius: 0.75rem;
+    border-radius: 1.25rem;
     box-shadow: 0 1.4rem 3rem -1.4rem var(--field);
   }
 
 .canvas-edge {
-    border-radius: 0.75rem;
+    border-radius: 1.25rem;
     transition: box-shadow 0.4s;
   }
   .group:hover .canvas-edge {
@@ -652,7 +786,7 @@ body {
     display: grid;
     gap: 1.5rem 3rem;
     padding: clamp(1.4rem, 3.4vw, 3rem);
-    border-radius: 0.75rem;
+    border-radius: 1.25rem;
     background: var(--card);
     box-shadow: 0 -0.6rem 2.4rem -1.4rem rgb(30 20 60 / 0.45);
   }
@@ -705,7 +839,7 @@ body {
     margin: auto;
     padding: 0;
     border: 1px solid var(--line);
-    border-radius: 0.75rem;
+    border-radius: 1.25rem;
     background: var(--card);
     color: var(--ink);
   }
@@ -768,7 +902,7 @@ body {
   }
   .guard {
     padding: 1.5rem;
-    border-radius: 0.75rem;
+    border-radius: 1.25rem;
     background: var(--paper);
     color: #1f8a5b;
     transition: color 0.3s;
@@ -788,7 +922,7 @@ body {
     overflow: hidden;
     padding: 0.6rem;
     border-radius: 0.5rem;
-    background: color-mix(in oklab, var(--accent) 16%, var(--card));
+    background: color-mix(in oklab, var(--ink) 6%, var(--card));
     transition: box-shadow 0.4s;
   }
 
@@ -800,7 +934,7 @@ body {
     justify-content: space-between;
     gap: 1rem;
     padding: 1.15rem 1.25rem;
-    border-radius: 0.75rem;
+    border-radius: 1.25rem;
     background: var(--card);
     transition: background-color 0.3s, color 0.3s;
   }
@@ -849,51 +983,25 @@ body {
   }
 }
 
-/* Slow washes of the page's colours behind everything. */
+/* A breath of the page's colour at the top; the rest stays neutral. */
 .wash {
   position: fixed;
   z-index: -1;
   inset: 0;
   overflow: hidden;
+  opacity: 0.55;
 }
 .wash span {
   position: absolute;
-  width: 70vmax;
+  top: -46vmax;
+  right: -20vmax;
+  width: 80vmax;
   height: 70vmax;
   border-radius: 50%;
-  background: radial-gradient(closest-side, color-mix(in oklab, var(--tone-1) 42%, transparent), transparent);
+  background: radial-gradient(closest-side, color-mix(in oklab, var(--tone-1) 14%, transparent), transparent);
 }
-.wash span:nth-child(1) {
-  top: -25vmax;
-  left: -18vmax;
-}
-.wash span:nth-child(2) {
-  right: -22vmax;
-  bottom: -26vmax;
-  background: radial-gradient(closest-side, color-mix(in oklab, var(--tone-2) 40%, transparent), transparent);
-}
-.wash span:nth-child(3) {
-  top: 18%;
-  left: 38%;
-  opacity: 0.6;
-}
-[data-time="night"] .wash {
-  opacity: 0.14;
-}
-[data-motion="on"] .wash span {
-  animation: drift 26s ease-in-out infinite alternate;
-}
-[data-motion="on"] .wash span:nth-child(2) {
-  animation-duration: 34s;
-  animation-direction: alternate-reverse;
-}
-[data-motion="on"] .wash span:nth-child(3) {
-  animation-duration: 41s;
-}
-@keyframes drift {
-  to {
-    transform: translate3d(16vw, 14vh, 0) scale(1.15);
-  }
+.wash span + span {
+  display: none;
 }
 
 .small-caps {
@@ -913,10 +1021,10 @@ body {
   top: 0;
   height: 100svh;
   overflow: hidden;
-  background: #dedad3;
+  background: #f5f5f7;
 }
 [data-time="night"] .hall-view {
-  background: #141517;
+  background: #0a0a0c;
 }
 .hall-view canvas {
   touch-action: pan-y;
@@ -935,84 +1043,151 @@ body {
   visibility: hidden;
   pointer-events: none;
 }
-[data-motion="on"] .hall-spin {
-  transform-origin: 50% 50%;
-  animation: hall-spin 9s linear infinite;
+[data-motion="on"] .hall-node {
+  animation: hall-node 1.5s ease-in-out infinite;
 }
-@keyframes hall-spin {
-  to {
-    transform: rotate(360deg);
+@keyframes hall-node {
+  0%,
+  60%,
+  100% {
+    opacity: 0.25;
+  }
+  25% {
+    opacity: 1;
   }
 }
+/* The controls: one pane of dark glass that floats above the floor. */
 .hall-bar {
   position: absolute;
-  inset: auto 0 0;
+  inset: auto 1.25rem 1.25rem;
   display: flex;
-  flex-wrap: wrap;
+  max-width: 74rem;
   align-items: center;
-  gap: 0.75rem;
-  padding: 3rem 1.25rem 1.25rem;
-  background: linear-gradient(transparent, rgb(12 12 13 / 0.78));
+  gap: 1.25rem;
+  margin-inline: auto;
+  padding: 0.625rem 0.625rem 0.625rem 1.5rem;
+  border: 1px solid rgb(255 255 255 / 0.13);
+  border-radius: 1.4rem;
+  background: rgb(18 18 21 / 0.72);
+  box-shadow: 0 1.6rem 3.6rem -1.4rem rgb(0 0 0 / 0.55), inset 0 1px 0 rgb(255 255 255 / 0.07);
+  backdrop-filter: blur(28px) saturate(1.7);
+  color: #f5f5f7;
+  transition: opacity 0.4s, translate 0.5s cubic-bezier(0.2, 0.75, 0.2, 1);
+}
+.hall-now {
+  display: grid;
+  min-width: 0;
+  flex: 0 1 17rem;
+  line-height: 1.2;
+}
+.hall-now .small-caps {
+  color: rgb(245 245 247 / 0.62);
+  font-size: 0.75rem;
+}
+.hall-now strong {
+  overflow: hidden;
+  font-size: 1.125rem;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+/* One step per room; the line of the current room fills along the walk. */
+.hall-steps {
+  display: flex;
+  flex: 1;
+  gap: 0.375rem;
+}
+.hall-step {
+  position: relative;
+  display: grid;
+  min-width: 0;
+  min-height: 2.75rem;
+  flex: 1;
+  align-content: center;
+  gap: 0.45rem;
+  color: rgb(245 245 247 / 0.62);
+  font-size: 0.8125rem;
+  font-weight: 500;
+  text-align: left;
+  cursor: pointer;
+  transition: color 0.25s;
+}
+.hall-step::after {
+  content: "";
+  height: 2px;
+  border-radius: 2px;
+  background: linear-gradient(90deg, var(--dot) calc(var(--fill, 0) * 100%), rgb(255 255 255 / 0.2) 0);
+}
+.hall-step:hover,
+.hall-step[aria-current] {
   color: #fff;
-  transition: opacity 0.4s;
 }
 .hall-key {
   display: inline-flex;
   min-height: 2.75rem;
+  flex: none;
   align-items: center;
   gap: 0.6rem;
   padding: 0 1.1rem;
-  border-radius: 0.5rem;
-  background: #efece5;
-  color: #1d1a19;
-  font-size: 0.9375rem;
+  border-radius: 0.85rem;
+  background: #f5f5f7;
+  color: #1d1d1f;
+  font-size: 0.9063rem;
   font-weight: 500;
-  transition: background-color 0.2s, transform 0.15s;
-  font-variant-numeric: tabular-nums;
-}
-/* A small bulb that shows the state of the lamps. */
-.hall-lamps i {
-  width: 0.6rem;
-  height: 0.6rem;
-  border-radius: 50%;
-  background: #8d857b;
-  transition: background-color 0.3s;
-}
-.hall-lamps[aria-pressed="true"] i {
-  background: #d98e1f;
-}
-button.hall-key {
   cursor: pointer;
+  transition: background-color 0.2s, transform 0.15s;
 }
-button.hall-key:hover {
+.hall-key:hover {
   background: #fff;
 }
-button.hall-key:active {
+.hall-key:active {
   transform: scale(0.975);
 }
-button.hall-key span {
+.hall-key span {
   transition: transform 0.3s;
 }
-button.hall-key:hover span {
+.hall-key:hover span {
   transform: translateX(0.25rem);
 }
-.hall-now {
-  display: grid;
-  line-height: 1.15;
+.hall-lamps {
+  background: rgb(255 255 255 / 0.1);
+  color: #f5f5f7;
 }
-.hall-now strong {
-  font-size: clamp(1.4rem, 2.2vw, 2rem);
-  font-weight: 600;
-  letter-spacing: -0.02em;
+.hall-lamps:hover {
+  background: rgb(255 255 255 / 0.18);
+}
+/* A small light that shows the state of the room's lights. */
+.hall-lamps i {
+  width: 0.2rem;
+  height: 1rem;
+  border-radius: 1rem;
+  background: rgb(255 255 255 / 0.3);
+  transition: background-color 0.3s, box-shadow 0.3s;
+}
+.hall-lamps[aria-pressed="true"] i {
+  background: #fff;
+  box-shadow: 0 0 0.6rem 0.05rem rgb(214 196 255 / 0.95);
 }
 .hall-hint {
-  margin-left: 1rem;
-  text-shadow: 0 1px 6px rgb(0 0 0 / 0.6);
+  position: absolute;
+  bottom: calc(100% + 0.9rem);
+  left: 50%;
+  padding: 0.35rem 0.95rem;
+  border-radius: 999px;
+  background: rgb(18 18 21 / 0.66);
+  backdrop-filter: blur(18px);
+  font-size: 0.875rem;
+  white-space: nowrap;
+  transform: translateX(-50%);
   transition: opacity 0.5s;
 }
 .hall-hint[data-hidden="true"],
 .hall-bar[data-hidden="true"] {
   opacity: 0;
+}
+.hall-bar[data-hidden="true"] {
+  translate: 0 1.5rem;
 }
 .hall-note {
   position: absolute;
@@ -1022,8 +1197,11 @@ button.hall-key:hover span {
   max-height: calc(100svh - 8rem);
   overflow-y: auto;
   padding: 2rem;
-  border-radius: 0.2rem;
-  background: var(--card);
+  border: 1px solid color-mix(in oklab, var(--ink) 10%, transparent);
+  border-radius: 1.5rem;
+  background: color-mix(in oklab, var(--card) 82%, transparent);
+  backdrop-filter: blur(30px) saturate(1.7);
+  box-shadow: 0 2.4rem 5rem -2rem rgb(0 0 0 / 0.5);
   color: var(--ink);
   opacity: 0;
   transform: translate(2rem, -50%);
@@ -1041,20 +1219,15 @@ button.hall-key:hover span {
 [data-motion="off"] .hall-cover {
   transition: none;
 }
-@media (min-width: 40rem) and (max-width: 64rem) {
-  .hall-bar {
-    flex-wrap: nowrap;
+@media (max-width: 64rem) {
+  .hall-step {
+    font-size: 0;
   }
   .hall-now {
-    min-width: 0;
-    flex: 1;
+    flex: 1 1 10rem;
   }
-  .hall-hint {
-    display: none;
-  }
-  .hall-key {
-    flex: none;
-  }
+}
+@media (min-width: 40rem) and (max-width: 64rem) {
   .hall-note {
     padding: 1.5rem;
   }
@@ -1066,10 +1239,11 @@ button.hall-key:hover span {
 /* A phone held sideways. */
 @media (max-height: 31rem) and (min-aspect-ratio: 9/10) {
   .hall-bar {
-    padding: 1.5rem max(1.25rem, env(safe-area-inset-right)) 0.75rem max(1.25rem, env(safe-area-inset-left));
+    inset: auto max(0.75rem, env(safe-area-inset-right)) 0.6rem max(0.75rem, env(safe-area-inset-left));
+    padding-block: 0.3rem;
   }
-  .hall-now strong {
-    font-size: 1.2rem;
+  .hall-hint {
+    display: none;
   }
   .hall-note {
     top: calc(50% + 2rem);
@@ -1098,20 +1272,37 @@ button.hall-key:hover span {
   }
 }
 @media (max-width: 48rem), (max-aspect-ratio: 9/10) {
-  .hall-now {
-    flex: 1 1 70%;
-  }
-  .hall-hint {
-    order: -1;
-    width: 100%;
-    margin: 0;
-  }
   .hall-bar {
+    inset: auto 0.75rem max(0.75rem, env(safe-area-inset-bottom));
+    flex-wrap: wrap;
     gap: 0.5rem;
+    padding: 0.75rem;
+  }
+  .hall-now {
+    flex: 1 1 8rem;
+    padding-left: 0.35rem;
+  }
+  .hall-steps {
+    order: -1;
+    flex: 1 0 100%;
+  }
+  .hall-step {
+    min-height: 1.75rem;
   }
   .hall-key {
-    padding: 0 0.7rem;
+    padding: 0 0.8rem;
     font-size: 0.875rem;
+  }
+  /* Only the light itself; its label stays for screen readers. */
+  .hall-lamps {
+    min-width: 2.75rem;
+    justify-content: center;
+    gap: 0;
+    font-size: 0;
+  }
+  .hall-lamps i {
+    width: 3px;
+    height: 1rem;
   }
   .hall-note {
     top: auto;
@@ -1120,10 +1311,91 @@ button.hall-key:hover span {
     width: 100%;
     max-height: 52svh;
     padding: 1.5rem 1.25rem;
+    border-radius: 1.5rem 1.5rem 0 0;
     transform: translateY(2rem);
   }
   .hall-note[data-open="true"] {
     transform: none;
+  }
+}
+
+/* Home: the path of a sample through one of her models. */
+.flow {
+  display: grid;
+  gap: 0.75rem;
+  counter-reset: step;
+}
+.flow > li {
+  position: relative;
+  padding: 1.25rem;
+  border: 1px solid rgb(255 255 255 / 0.12);
+  border-radius: 1rem;
+  background: rgb(255 255 255 / 0.04);
+}
+.flow > li::before {
+  content: "";
+  display: block;
+  width: 0.7rem;
+  height: 0.7rem;
+  margin-bottom: 1.5rem;
+  border-radius: 50%;
+  background: var(--dot);
+  box-shadow: 0 0 0 0.3rem color-mix(in oklab, var(--dot) 26%, transparent);
+}
+[data-motion="on"] .flow > li {
+  animation: flow-in 0.7s calc(var(--i) * 90ms) cubic-bezier(0.2, 0.75, 0.2, 1) backwards;
+}
+[data-motion="on"] .flow > li::after {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  border: 1px solid var(--dot);
+  border-radius: inherit;
+  box-shadow: 0 0 2.4rem -0.6rem var(--dot), inset 0 0 2rem -1rem var(--dot);
+  opacity: 0;
+  animation: flow-pass 6s calc(0.8s + var(--i) * 0.7s) ease-in-out infinite;
+  pointer-events: none;
+}
+@media (min-width: 64rem) {
+  .flow {
+    grid-template-columns: repeat(var(--n), minmax(0, 1fr));
+  }
+  .flow > li:not(:last-child)::before {
+    box-shadow: 0 0 0 0.3rem color-mix(in oklab, var(--dot) 26%, transparent);
+  }
+}
+.flow-tab {
+  min-height: 2.75rem;
+  padding: 0 1.1rem;
+  border-radius: 999px;
+  color: rgb(245 245 247 / 0.7);
+  font-size: 0.9375rem;
+  font-weight: 500;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background-color 0.25s, color 0.25s;
+}
+.flow-tab:hover {
+  color: #fff;
+}
+.flow-tab[aria-selected="true"] {
+  background: #f5f5f7;
+  color: #1d1d1f;
+}
+@keyframes flow-in {
+  from {
+    opacity: 0;
+    transform: translateY(1.4rem);
+  }
+}
+@keyframes flow-pass {
+  0%,
+  26%,
+  100% {
+    opacity: 0;
+  }
+  10% {
+    opacity: 1;
   }
 }
 
@@ -1166,7 +1438,7 @@ button.hall-key:hover span {
 
 /*
  * Scroll effects. Reveal.tsx marks each block as below, in, or above the screen;
- * each page uses a different way of arriving and leaving. The pause button turns them off.
+ * each page uses a different way of arriving and leaving. They are off for visitors who ask for less movement.
  */
 [data-motion="on"] {
   .fx {

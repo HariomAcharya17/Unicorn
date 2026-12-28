@@ -1,5 +1,6 @@
 import Gallery from "../components/Gallery";
 import Marquee from "../components/Marquee";
+import Pipeline from "../components/Pipeline";
 import Reading from "../components/Reading";
 import Reveal from "../components/Reveal";
 import Stat from "../components/Stat";
@@ -24,13 +25,17 @@ export default function Home() {
       </div>
 
       <Reveal fx="brush" className="px-5 pt-16 md:px-10">
-        <dl className="band grid grid-cols-2 gap-x-6 gap-y-9 lg:grid-cols-4">
+        <dl className="panel grid p-6 md:p-10 grid-cols-2 gap-x-6 gap-y-9 lg:grid-cols-4">
           <Stat value={published} label="papers published with IEEE and Springer" />
           <Stat value={papers.length - published} label="more papers under review" />
           <Stat value={2} label="AI/ML internships" />
           <Stat value={69017} prefix="₹" label="research grant for SecurePark" />
         </dl>
       </Reveal>
+
+      <div className="px-5 pt-20 md:px-10">
+        <Pipeline />
+      </div>
 
       <section className="grid gap-6 px-5 pt-20 md:px-10 lg:grid-cols-2">
         <Reveal fx="left">
