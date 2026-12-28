@@ -302,7 +302,7 @@ export default function Gallery() {
 
         <div className="hall-bar" data-hidden={shown !== null} inert={shown !== null}>
           <p className="hall-now">
-            <span className="small-caps">{here.work ? `${String(here.number).padStart(2, "0")} / ${workCount}` : here.room ? "Room" : "Entrance"}</span>
+            <span className="small-caps">{here.work ? `${String(here.number).padStart(2, "0")} / ${workCount}` : `Room ${here.room + 1} of ${rooms.length}`}</span>
             <strong>{here.work?.title ?? here.passage ?? current.heading}</strong>
           </p>
           <nav ref={steps} aria-label="Rooms" className="hall-steps">

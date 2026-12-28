@@ -208,39 +208,57 @@ body {
     white-space: nowrap;
   }
   .brand-mark {
-    display: grid;
-    width: 2.125rem;
-    height: 2.125rem;
-    place-items: center;
-    border-radius: 0.65rem;
-    background: var(--ink);
-    color: var(--paper);
-    font-size: 0.8125rem;
+    width: 2.25rem;
+    height: 2.25rem;
+    flex: none;
+  }
+  .brand-mark line {
+    stroke: currentColor;
+    stroke-width: 0.8;
+    opacity: 0.35;
+  }
+  .brand-mark circle {
+    fill: var(--dot);
+  }
+  [data-motion="on"] .brand:hover .brand-mark circle {
+    animation: brand-fire 0.9s calc(var(--l) * 0.16s) ease-out;
+  }
+  @keyframes brand-fire {
+    30% {
+      fill: var(--ink);
+      r: 3.9px;
+    }
+  }
+  .brand-role {
+    color: var(--muted);
+    font-size: 0.75rem;
+    font-weight: 400;
     letter-spacing: 0;
-    transition: border-radius 0.4s cubic-bezier(0.2, 0.7, 0.2, 1), background-color 0.5s;
   }
-  .brand:hover .brand-mark {
-    border-radius: 50%;
+  @media (max-width: 26rem) {
+    .brand-role {
+      display: none;
+    }
   }
+  /* The lower edge of the bar is a line that connects the pages; each page is a node on it. */
   .nav-track {
     position: relative;
-    isolation: isolate;
-    padding: 0.1875rem;
-    border-radius: 999px;
+    align-self: stretch;
   }
   .nav-track::before {
     content: "";
     position: absolute;
-    z-index: -1;
-    top: 0.1875rem;
-    bottom: 0.1875rem;
+    z-index: 1;
+    bottom: 0;
     left: 0;
     width: var(--w, 0);
-    border-radius: 999px;
-    background: var(--ink);
+    height: 2px;
+    border-radius: 2px;
+    background: var(--scale);
+    box-shadow: 0 0 0.9rem 0.05rem color-mix(in oklab, var(--accent) 65%, transparent);
     opacity: 0;
     transform: translateX(var(--x, 0));
-    transition: transform 0.45s cubic-bezier(0.2, 0.8, 0.2, 1), width 0.45s cubic-bezier(0.2, 0.8, 0.2, 1), background-color 0.5s, opacity 0.3s;
+    transition: transform 0.5s cubic-bezier(0.2, 0.8, 0.2, 1), width 0.5s cubic-bezier(0.2, 0.8, 0.2, 1), opacity 0.3s;
   }
   .nav-track[data-on="true"]::before {
     opacity: 1;
@@ -258,13 +276,70 @@ body {
     transition: color 0.25s, background-color 0.25s;
   }
   .nav-track .nav-link {
-    min-height: 2.25rem;
+    position: relative;
+    min-height: 100%;
+    border-radius: 0.5rem;
   }
-  .nav-track .nav-link[data-lit] {
-    color: var(--paper);
+  .nav-track .nav-link::after {
+    content: "";
+    position: absolute;
+    z-index: 2;
+    bottom: -0.1875rem;
+    left: calc(50% - 0.21875rem);
+    width: 0.4375rem;
+    height: 0.4375rem;
+    border: 1.5px solid color-mix(in oklab, var(--ink) 38%, var(--paper));
+    border-radius: 50%;
+    background: var(--paper);
+    transition: background-color 0.3s, border-color 0.3s, box-shadow 0.3s;
   }
-  .nav-track .nav-link[aria-current]:not([data-lit]) {
+  .nav-track .nav-link:is([data-lit], [aria-current]) {
     color: var(--ink);
+  }
+  .nav-track .nav-link[data-lit]::after {
+    border-color: var(--accent);
+    background: var(--accent);
+    box-shadow: 0 0 0 0.25rem color-mix(in oklab, var(--accent) 24%, transparent);
+  }
+  .nav-track .nav-link[aria-current]::after {
+    border-color: var(--accent);
+    background: var(--accent);
+  }
+  .nav-search {
+    display: grid;
+    min-width: 2.75rem;
+    height: 2.75rem;
+    place-items: center;
+    border-radius: 999px;
+    cursor: pointer;
+    transition: background-color 0.2s, border-color 0.2s;
+  }
+  .nav-search:hover {
+    background: var(--line);
+  }
+  .nav-search kbd {
+    display: none;
+  }
+  @media (min-width: 80rem) {
+    .nav-search {
+      display: flex;
+      height: 2.25rem;
+      align-items: center;
+      gap: 0.6rem;
+      padding: 0 0.7rem;
+      border: 1px solid var(--line);
+      border-radius: 0.65rem;
+      color: var(--muted);
+    }
+    .nav-search svg {
+      width: 1rem;
+      height: 1rem;
+    }
+    .nav-search kbd {
+      display: block;
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+    }
   }
   [data-motion="off"] .nav-track::before {
     transition: none;
@@ -729,7 +804,7 @@ body {
       inset: 0 0 auto;
       display: block;
       height: 3px;
-      background: var(--accent);
+      background: var(--scale);
       transform-origin: 0 0;
       animation: fill linear both;
       animation-timeline: scroll(root);
